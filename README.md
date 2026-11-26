@@ -43,7 +43,7 @@ Browser renders the plan
 Needs Python 3.10 or later.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/coachplan-ai.git
+git clone https://github.com/aj-elyoussef/coachplan-ai.git
 cd coachplan-ai
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
