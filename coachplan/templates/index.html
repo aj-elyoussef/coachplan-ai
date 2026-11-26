@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoachPlan AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>CoachPlan AI</h1>
+    <p>Draft a timed coaching session in seconds.</p>
+    {% if mode == 'demo' %}
+    <p class="badge demo">Demo mode: sample template only, no AI</p>
+    {% else %}
+    <p class="badge">Powered by Claude</p>
+    {% endif %}
+  </header>
+  <main>
+    <form id="plan-form" class="card">
+      <label>Activity or sport
+        <input name="activity" maxlength="80" required placeholder="e.g. Kettlebell group class">
+      </label>
+      <div class="row">
+        <label>Level
+          <select name="level">
+            {% for level in levels %}<option value="{{ level }}">{{ level|title }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Minutes
+          <input name="duration" type="number" min="15" max="120" value="45" required>
+        </label>
+      </div>
+      <label>Session goal
+        <input name="goal" maxlength="200" required placeholder="e.g. Learn a safe two-hand swing">
+      </label>
+      <label>Equipment <small>(optional)</small>
+        <input name="equipment" maxlength="200" placeholder="e.g. Kettlebells, cones">
+      </label>
+      <label>Notes <small>(optional: no names or private health details)</small>
+        <textarea name="notes" maxlength="400" rows="3" placeholder="e.g. 12 adults, indoor space"></textarea>
+      </label>
+      <button type="submit">Generate plan</button>
+    </form>
+
+    <section aria-live="polite">
+      <p id="status">Your plan will appear here.</p>
+      <div id="result" hidden>
+        <div id="plan" class="card"></div>
+        <div class="actions">
+          <button type="button" id="copy">Copy as text</button>
+          <button type="button" id="print">Print / save PDF</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Drafts only. A qualified coach should review every plan before use.</footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

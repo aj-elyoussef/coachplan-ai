@@ -1,0 +1,30 @@
+:root { --ink:#17212b; --muted:#5b6875; --bg:#f3f5f4; --card:#fff; --accent:#0b6e4f; --line:#d9dfdc; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; color: var(--ink); background: var(--bg); }
+header, main, footer { max-width: 1000px; margin: auto; padding: 1rem; }
+h1 { margin: 0; }
+header p { margin: .25rem 0; color: var(--muted); }
+header .badge { display: inline-block; padding: .15rem .7rem; border-radius: 99px; background: #dcefe7; color: var(--accent); font-size: .85rem; }
+header .badge.demo { background: #fff0c9; color: #6b4b00; }
+main { display: grid; grid-template-columns: 360px 1fr; gap: 1.5rem; align-items: start; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; overflow-wrap: anywhere; }
+label { display: block; margin-bottom: .8rem; font-weight: 600; font-size: .9rem; }
+small { font-weight: 400; color: var(--muted); }
+input, select, textarea { display: block; width: 100%; margin-top: .3rem; padding: .6rem; font: inherit; border: 1px solid var(--line); border-radius: 8px; }
+.row { display: grid; grid-template-columns: 1fr 100px; gap: .75rem; }
+button { padding: .7rem 1.1rem; font: inherit; font-weight: 600; color: #fff; background: var(--accent); border: 0; border-radius: 8px; cursor: pointer; }
+form button { width: 100%; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
+#status { margin-top: 0; color: var(--muted); }
+#status.error { color: #a4231f; font-weight: 600; }
+.block { border-left: 4px solid var(--accent); padding-left: .8rem; margin-bottom: 1rem; }
+.block h4, .block p { margin: 0; }
+.block h4 { font-size: 1rem; }
+.card h2 { margin-top: 0; }
+.card h3 { color: var(--accent); }
+.warning { background: #fff0c9; padding: .6rem; border-radius: 8px; }
+.actions { display: flex; gap: .75rem; margin-top: .75rem; flex-wrap: wrap; }
+footer { color: var(--muted); font-size: .85rem; }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+@media print { header p, form, .actions, #status, footer { display: none; } main { display: block; } body { background: #fff; } .card { border: 0; } }
